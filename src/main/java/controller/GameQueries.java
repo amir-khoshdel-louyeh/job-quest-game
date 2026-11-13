@@ -9,7 +9,6 @@ import model.career.Job;
 import model.career.Skill;
 import model.goals.Achievement;
 import model.goals.Challenge;
-import model.player.CareerProgress;
 import model.player.PlayerProgress;
 import model.player.PlayerView;
 import model.store.ShopItem;
@@ -18,6 +17,7 @@ import provider.contract.ShopCatalog;
 import provider.contract.SkillCatalog;
 import services.contract.AchievementRules;
 import services.contract.ChallengeRules;
+import utils.GameBalance;
 import utils.ReputationText;
 import utils.Require;
 
@@ -94,7 +94,7 @@ public final class GameQueries implements GameReads {
                 .append(playerView.getRequiredExperienceForNextLevel())
                 .append(" (").append(playerView.getExperiencePercentage()).append("%)\n");
         stats.append(" Reputation: ").append(playerView.getReputation()).append('/')
-                .append(CareerProgress.MAX_REPUTATION).append(" (")
+                .append(GameBalance.MAX_REPUTATION).append(" (")
                 .append(ReputationText.titleFor(playerView.getReputation())).append(")\n");
         stats.append(" Job Bonus: ").append(playerView.getJobBonus()).append('\n');
         stats.append(" Played: ").append(playerView.getPlayTimeMinutes()).append(" min\n");

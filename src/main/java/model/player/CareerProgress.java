@@ -1,13 +1,14 @@
 package model.player;
 
+import utils.GameBalance;
 import utils.ProgressMath;
 import utils.Require;
 
 // Tracks level, experience, and reputation.
 // Used by model.player.Player (sole owner); read via PlayerView.
-public final class CareerProgress {
-    public static final int MAX_LEVEL = 100;
-    public static final int MAX_REPUTATION = 100;
+final class CareerProgress {
+    private static final int MAX_LEVEL = GameBalance.MAX_LEVEL;
+    private static final int MAX_REPUTATION = GameBalance.MAX_REPUTATION;
 
     private int level = 1;
     private int experience = 0;
@@ -18,15 +19,15 @@ public final class CareerProgress {
     }
 
     // ----- Getter -----
-    public int getLevel() {
+    int getLevel() {
         return level;
     }
 
-    public int getExperience() {
+    int getExperience() {
         return experience;
     }
 
-    public int getReputation() {
+    int getReputation() {
         return reputation;
     }
 
@@ -56,7 +57,7 @@ public final class CareerProgress {
 
     // ----- Commands -----
     // Adds XP and levels up as many times as the amount allows.
-    public boolean addExperience(int amount) {
+    boolean addExperience(int amount) {
         Require.notNegative(amount, "amount");
         if (amount == 0) {
             return false;
@@ -72,14 +73,14 @@ public final class CareerProgress {
         return leveledUp;
     }
 
-    public void gainReputation(int amount) {
+    void gainReputation(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setReputation(reputation + amount);
         }
     }
 
-    public void loseReputation(int amount) {
+    void loseReputation(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setReputation(reputation - amount);
@@ -87,11 +88,11 @@ public final class CareerProgress {
     }
 
     // ----- Queries -----
-    public int getRequiredExperienceForNextLevel() {
+    int getRequiredExperienceForNextLevel() {
         return level * 200;
     }
 
-    public int getExperiencePercentage() {
+    int getExperiencePercentage() {
         return ProgressMath.percent(experience, getRequiredExperienceForNextLevel());
     }
 

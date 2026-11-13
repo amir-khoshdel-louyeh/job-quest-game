@@ -1,7 +1,6 @@
 package view;
 
 import model.player.PlayerView;
-import model.player.Vitals;
 import utils.GameBalance;
 import utils.ReputationText;
 import utils.Require;
@@ -33,7 +32,7 @@ public class PlayerStatsPanel extends JPanel {
         healthLabel = new JLabel();
         healthLabel.setFont(AppTheme.FONT_BODY);
         healthLabel.setForeground(AppTheme.HEALTH_COLOR);
-        healthBar = new JProgressBar(0, Vitals.MAX_HEALTH);
+        healthBar = new JProgressBar(0, GameBalance.MAX_HEALTH);
         healthBar.setStringPainted(true);
         healthBar.setBackground(AppTheme.DIVIDER_COLOR);
         healthBar.setFont(AppTheme.FONT_SMALL);
@@ -74,7 +73,7 @@ public class PlayerStatsPanel extends JPanel {
         energyLabel = new JLabel();
         energyLabel.setFont(AppTheme.FONT_BODY);
         energyLabel.setForeground(AppTheme.TEXT_SECONDARY);
-        energyBar = new JProgressBar(0, Vitals.MAX_ENERGY);
+        energyBar = new JProgressBar(0, GameBalance.MAX_ENERGY);
         energyBar.setStringPainted(true);
         energyBar.setBackground(AppTheme.DIVIDER_COLOR);
         energyBar.setFont(AppTheme.FONT_SMALL);
@@ -106,7 +105,7 @@ public class PlayerStatsPanel extends JPanel {
 
     public final void refreshHealth() {
         int health = player.getHealth();
-        healthLabel.setText("❤️ Health: " + health + "/" + Vitals.MAX_HEALTH);
+        healthLabel.setText("❤️ Health: " + health + "/" + GameBalance.MAX_HEALTH);
         healthBar.setValue(health);
         healthBar.setString(player.getHealthPercentage() + "%");
         healthBar.setForeground(health < GameBalance.LOW_HEALTH_THRESHOLD
@@ -115,7 +114,7 @@ public class PlayerStatsPanel extends JPanel {
 
     public final void refreshEnergy() {
         int energy = player.getEnergy();
-        energyLabel.setText("⚡ Energy: " + energy + "/" + Vitals.MAX_ENERGY);
+        energyLabel.setText("⚡ Energy: " + energy + "/" + GameBalance.MAX_ENERGY);
         energyBar.setValue(energy);
         energyBar.setString(player.getEnergyPercentage() + "%");
         energyBar.setForeground(energy < GameBalance.LOW_ENERGY_THRESHOLD

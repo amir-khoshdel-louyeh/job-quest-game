@@ -1,9 +1,11 @@
 package model.player;
 
+import utils.GameBalance;
+
 // Tracks jobs completed and the job bonus (+1 per 10 jobs, max +30%).
 // Used by model.player.Player (sole owner); read via Player/PlayerController/JobRewardService.
-public final class JobRecord {
-    public static final int MAX_JOB_BONUS = 15;
+final class JobRecord {
+    private static final int MAX_JOB_BONUS = GameBalance.MAX_JOB_BONUS;
 
     private int totalJobsCompleted = 0;
     private int jobBonus = 0;
@@ -13,11 +15,11 @@ public final class JobRecord {
     }
 
     // ----- Getter -----
-    public int getTotalJobsCompleted() {
+    int getTotalJobsCompleted() {
         return totalJobsCompleted;
     }
 
-    public int getJobBonus() {
+    int getJobBonus() {
         return jobBonus;
     }
 
@@ -40,14 +42,14 @@ public final class JobRecord {
     }
 
     // ----- Commands -----
-    public void addCompletedJob() {
+    void addCompletedJob() {
         setTotalJobsCompleted(this.totalJobsCompleted + 1);
         if (this.totalJobsCompleted % 10 == 0) {
             grantJobBonusIncrement();
         }
     }
 
-    public void grantStartingBonus() {
+    void grantStartingBonus() {
         if (this.jobBonus == 0) {
             setJobBonus(1);
         }

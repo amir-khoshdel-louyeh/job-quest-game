@@ -7,7 +7,7 @@ import utils.Require;
 // Tracks a player's money balance.
 // Used by model.player.Player (sole owner); read via Player/PlayerController/EconomyController.
 
-public final class Wallet {
+final class Wallet {
     private int balance;
     private int totalMoneyEarned;
 
@@ -30,16 +30,16 @@ public final class Wallet {
 
 
     // ----- Getter -----
-    public int getBalance() {
+    int getBalance() {
         return balance;
     }
 
-    public int getTotalMoneyEarned() {
+    int getTotalMoneyEarned() {
         return totalMoneyEarned;
     }
 
     // ----- Commands -----
-    public boolean deposit(int amount) {
+    boolean deposit(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setBalance(balance + amount);
@@ -48,7 +48,7 @@ public final class Wallet {
         return false;
     }
 
-    public boolean withdraw(int amount) {
+    boolean withdraw(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0 && balance >= amount) {
             setBalance(balance - amount);
@@ -57,7 +57,7 @@ public final class Wallet {
         return false;
     }
 
-    public boolean earn(int amount) {
+    boolean earn(int amount) {
         Require.notNegative(amount, "amount");
         if (deposit(amount)) {
             totalMoneyEarned = totalMoneyEarned + amount;

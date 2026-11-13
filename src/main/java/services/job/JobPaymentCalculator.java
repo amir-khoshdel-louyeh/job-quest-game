@@ -2,9 +2,8 @@ package services.job;
 
 import model.career.Job;
 import model.minigame.MiniGameResult;
-import model.player.CareerProgress;
-import model.player.JobRecord;
 import model.player.PaymentStats;
+import utils.GameBalance;
 
 // All money math for one job: bonuses, final pay, and mini-game scaling.
 // This class knows nothing about XP, reputation, or challenge rewards.
@@ -14,7 +13,7 @@ public final class JobPaymentCalculator {
     public static final double REPUTATION_BONUS_PER_POINT = 0.005;
     public static final double JOB_BONUS_PER_POINT = 0.02;
     public static final double MAX_LEVEL_BONUS = 5.0;
-    public static final double MAX_JOB_BONUS = JobRecord.MAX_JOB_BONUS * JOB_BONUS_PER_POINT;
+    public static final double MAX_JOB_BONUS = GameBalance.MAX_JOB_BONUS * JOB_BONUS_PER_POINT;
 
     // A played game always pays at least 1.
     private static final int MIN_SCALED_REWARD = 1;
@@ -45,8 +44,8 @@ public final class JobPaymentCalculator {
         if (reputation < 0) {
             reputation = 0;
         }
-        if (reputation > CareerProgress.MAX_REPUTATION) {
-            reputation = CareerProgress.MAX_REPUTATION;
+        if (reputation > GameBalance.MAX_REPUTATION) {
+            reputation = GameBalance.MAX_REPUTATION;
         }
         return reputation * REPUTATION_BONUS_PER_POINT;
     }

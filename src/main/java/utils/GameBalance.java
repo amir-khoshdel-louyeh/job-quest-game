@@ -6,6 +6,13 @@ public final class GameBalance {
     private GameBalance() {
     }
 
+    // Player stat caps.
+    public static final int MAX_HEALTH = 100;
+    public static final int MAX_ENERGY = 100_000;
+    public static final int MAX_LEVEL = 100;
+    public static final int MAX_REPUTATION = 100;
+    public static final int MAX_JOB_BONUS = 15;
+
     // Sickness check.
     public static final long SICKNESS_COOLDOWN_MILLIS = 60 * 60 * 1000L;
     public static final int SICKNESS_ROLL_BOUND = 100;

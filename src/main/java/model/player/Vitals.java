@@ -2,15 +2,16 @@ package model.player;
 
 import java.util.Objects;
 
+import utils.GameBalance;
 import utils.ProgressMath;
 import utils.Require;
 
 // Tracks health and energy and keeps them within limits.
 // Used by model.player.Player (sole owner); read via Player/PlayerController.
 
-public final class Vitals {
-    public static final int MAX_HEALTH = 100;
-    public static final int MAX_ENERGY = 100000;
+final class Vitals {
+    private static final int MAX_HEALTH = GameBalance.MAX_HEALTH;
+    private static final int MAX_ENERGY = GameBalance.MAX_ENERGY;
 
     private int health = 100;
     private int energy = 100000;
@@ -20,19 +21,19 @@ public final class Vitals {
     }
 
     // ----- Getter -----
-    public int getHealth() {
+    int getHealth() {
         return health;
     }
 
-    public int getEnergy() {
+    int getEnergy() {
         return energy;
     }
 
-    public int getHealthPercentage() {
+    int getHealthPercentage() {
         return ProgressMath.percent(health, MAX_HEALTH);
     }
 
-    public int getEnergyPercentage() {
+    int getEnergyPercentage() {
         return ProgressMath.percent(energy, MAX_ENERGY);
     }
 
@@ -58,7 +59,7 @@ public final class Vitals {
     }
 
     // ----- Commands -----
-    public boolean gainHealth(int amount) {
+    boolean gainHealth(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setHealth(health + amount);
@@ -67,7 +68,7 @@ public final class Vitals {
         return false;
     }
 
-    public boolean loseHealth(int amount) {
+    boolean loseHealth(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setHealth(health - amount);
@@ -76,7 +77,7 @@ public final class Vitals {
         return false;
     }
 
-    public boolean gainEnergy(int amount) {
+    boolean gainEnergy(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setEnergy(energy + amount);
@@ -85,7 +86,7 @@ public final class Vitals {
         return false;
     }
 
-    public boolean loseEnergy(int amount) {
+    boolean loseEnergy(int amount) {
         Require.notNegative(amount, "amount");
         if (amount > 0) {
             setEnergy(energy - amount);
@@ -94,7 +95,7 @@ public final class Vitals {
         return false;
     }
 
-    public void restoreFull() {
+    void restoreFull() {
         setHealth(MAX_HEALTH);
         setEnergy(MAX_ENERGY);
     }
