@@ -6,7 +6,7 @@ import controller.contract.Cancelable;
 import controller.contract.Scheduler;
 
 // Swing-backed scheduler: the only place where upkeep meets Swing.
-public final class SwingScheduler implements Scheduler {
+final class SwingScheduler implements Scheduler {
 
     // ----- Construction -----
     SwingScheduler() {

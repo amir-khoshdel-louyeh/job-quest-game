@@ -15,7 +15,7 @@ import java.awt.*;
 import java.util.List;
 
 // The workshop screen: do your career's jobs, locked ones show missing skills.
-public class JobDialog extends JDialog {
+class JobDialog extends JDialog {
 
     private final GameCommands controller;
     private final GamePanel gamePanel;

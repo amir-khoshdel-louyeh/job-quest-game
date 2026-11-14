@@ -10,7 +10,7 @@ import java.awt.*;
 import java.util.List;
 
 // The shop screen: buy services to restore health or energy.
-public class ShopDialog extends JDialog {
+class ShopDialog extends JDialog {
 
     private final GameCommands controller;
     private final GamePanel gamePanel;

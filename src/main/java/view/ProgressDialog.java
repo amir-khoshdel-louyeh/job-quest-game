@@ -11,7 +11,7 @@ import java.awt.*;
 import java.util.List;
 
 // The progress screen: challenges, achievements, and stats in tabs.
-public class ProgressDialog extends JDialog {
+class ProgressDialog extends JDialog {
 
     private final GameReads queries;
 

@@ -10,7 +10,7 @@ import javax.swing.*;
 
 // Side stats: profile, progression, and profession bars.
 // Owned by GamePanel; reads only through PlayerView.
-public class PlayerStatsPanel extends JPanel {
+class PlayerStatsPanel extends JPanel {
 
     private final PlayerView player;
 
@@ -91,19 +91,19 @@ public class PlayerStatsPanel extends JPanel {
     }
 
     // ----- Rendering -----
-    public final void refresh() {
+    final void refresh() {
         refreshBalance();
         refreshHealth();
         refreshEnergy();
         refreshProgress();
     }
 
-    public final void refreshBalance() {
+    final void refreshBalance() {
         playerNameLabel.setText("👤 " + player.getPlayerName());
         balanceLabel.setText("💰 Balance: $" + player.getBalance());
     }
 
-    public final void refreshHealth() {
+    final void refreshHealth() {
         int health = player.getHealth();
         healthLabel.setText("❤️ Health: " + health + "/" + GameBalance.MAX_HEALTH);
         healthBar.setValue(health);
@@ -112,7 +112,7 @@ public class PlayerStatsPanel extends JPanel {
                 ? AppTheme.WARNING_COLOR : AppTheme.HEALTH_COLOR);
     }
 
-    public final void refreshEnergy() {
+    final void refreshEnergy() {
         int energy = player.getEnergy();
         energyLabel.setText("⚡ Energy: " + energy + "/" + GameBalance.MAX_ENERGY);
         energyBar.setValue(energy);
@@ -121,7 +121,7 @@ public class PlayerStatsPanel extends JPanel {
                 ? AppTheme.WARNING_COLOR : AppTheme.ENERGY_COLOR.darker());
     }
 
-    public final void refreshProgress() {
+    final void refreshProgress() {
         levelLabel.setText("Level: " + player.getLevel());
         xpLabel.setText("XP: " + player.getExperience() + "/"
                 + player.getRequiredExperienceForNextLevel());

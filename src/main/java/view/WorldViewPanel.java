@@ -10,7 +10,7 @@ import utils.Require;
 
 // The world map in the middle of the game screen.
 // One responsibility: draw the image and turn a click into a navigation call.
-public class WorldViewPanel extends JPanel {
+class WorldViewPanel extends JPanel {
 
     private final Navigator navigator;
     private Image background;

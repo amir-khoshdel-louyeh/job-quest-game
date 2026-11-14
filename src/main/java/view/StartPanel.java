@@ -13,7 +13,7 @@ import java.awt.*;
 import java.util.List;
 
 // The start screen: pick a career, enter a nickname, and start playing.
-public class StartPanel extends JPanel {
+class StartPanel extends JPanel {
     private MainFrame mainFrame;
     private JTextField nameField;
     private JButton startButton;

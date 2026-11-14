@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // The school screen: learn your career's lessons, locked ones show playtime needed.
-public class SkillDialog extends JDialog {
+class SkillDialog extends JDialog {
 
     private final GameCommands controller;
     private final GamePanel gamePanel;

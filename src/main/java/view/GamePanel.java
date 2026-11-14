@@ -20,7 +20,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class GamePanel extends JPanel implements Observer, MessageSink {
+class GamePanel extends JPanel implements Observer, MessageSink {
     private final GameCommands controller;
     private final RoutineControl routineController;
     private final Observable observable;
@@ -148,7 +148,7 @@ public class GamePanel extends JPanel implements Observer, MessageSink {
     }
 
     // Explicit detach (also called from removeNotify above).
-    public void disposePanel() {
+    void disposePanel() {
         try {
             observable.removeObserver(this);
         } catch (RuntimeException e) {

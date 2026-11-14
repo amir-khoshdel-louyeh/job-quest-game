@@ -15,7 +15,7 @@ import java.util.List;
 
 // Top bar + the screens it opens (hospital, workshop, market,
 // school, progress). Owned by GamePanel.
-public class NavBarPanel extends JPanel implements Navigator {
+class NavBarPanel extends JPanel implements Navigator {
 
     private final GameCommands controller;
     private final GameReads queries;

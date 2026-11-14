@@ -5,7 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 
 // The help screen: one short tab — how to play, nothing more.
-public class AboutDialog extends JDialog {
+class AboutDialog extends JDialog {
 
     AboutDialog(JFrame parent) {
         super(parent, "About Job Quest", true);

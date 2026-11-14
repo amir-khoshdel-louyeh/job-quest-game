@@ -5,7 +5,7 @@ import javax.swing.AbstractAction;
 
 // Ends the game. A named action so SessionPanel needs no anonymous class and
 // the exit behaviour has exactly one owner.
-public final class ExitAction extends AbstractAction {
+final class ExitAction extends AbstractAction {
     private static final long serialVersionUID = 1L;
 
     ExitAction() {

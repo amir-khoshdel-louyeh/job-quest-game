@@ -8,7 +8,7 @@ import java.awt.*;
 
 // Chat + toast notifications at the bottom of the game screen.
 // Owned by GamePanel; also the MessageSink the controllers write to.
-public class ChatPanel extends JPanel implements MessageSink {
+class ChatPanel extends JPanel implements MessageSink {
 
     private final JTextArea chatArea;
     private final ToastPopup toast = new ToastPopup();

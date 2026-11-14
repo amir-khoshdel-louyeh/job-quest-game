@@ -46,11 +46,11 @@ public class MainFrame extends JFrame {
     }
 
     // Builds the start screen with the shared career catalog.
-    public final void showStartPanel() {
+    final void showStartPanel() {
         showPanel(new StartPanel(this, professionOptions, gameStarter, workGame));
     }
     
-    public final void showPanel(JPanel panel) {
+    final void showPanel(JPanel panel) {
         SwingUtilities.invokeLater(() -> {
             setContentPane(panel);
             revalidate();

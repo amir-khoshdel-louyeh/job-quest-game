@@ -7,7 +7,7 @@ import java.awt.*;
 
 // Side session controls: help, new game, exit.
 // Shares its exit action with the bottom bar.
-public class SessionPanel extends JPanel {
+class SessionPanel extends JPanel {
 
     private final Action exitAction;
 
@@ -47,7 +47,7 @@ public class SessionPanel extends JPanel {
         add(exitButton);
     }
 
-    public Action getExitAction() {
+    Action getExitAction() {
         return exitAction;
     }
 }
