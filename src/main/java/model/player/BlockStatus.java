@@ -6,7 +6,7 @@ import utils.Require;
 
 // Tracks whether the player is blocked from doing jobs.
 // Used by model.player.Player (sole owner); read via Player/PlayerController.
-public final class BlockStatus {
+final class BlockStatus {
     private final Supplier<Long> clock;
     private long blockedUntil = 0;
     private long lastSicknessTime = 0;
@@ -32,25 +32,25 @@ public final class BlockStatus {
     }
 
     // ----- Getter -----
-    public long getBlockedUntil() {
+    long getBlockedUntil() {
         return blockedUntil;
     }
 
-    public long getLastSicknessTime() {
+    long getLastSicknessTime() {
         return lastSicknessTime;
     }
 
     // ----- Commands -----
-    public void blockUntil(long time) {
+    void blockUntil(long time) {
         setBlockedUntil(time);
     }
 
-    public void markSicknessChecked(long time) {
+    void markSicknessChecked(long time) {
         setLastSicknessTime(time);
     }
 
     // ----- Queries -----
-    public boolean isBlocked() {
+    boolean isBlocked() {
         return clock.get() < blockedUntil;
     }
 }
