@@ -12,8 +12,8 @@ public final class AppTheme {
 
     
     public static final Color PRIMARY_COLOR = new Color(63, 81, 181);        // Indigo
-    public static final Color PRIMARY_DARK = new Color(48, 63, 159);         // Dark Indigo
-    public static final Color PRIMARY_LIGHT = new Color(92, 107, 192);       // Light Indigo
+    private static final Color PRIMARY_DARK = new Color(48, 63, 159);         // Dark Indigo
+    private static final Color PRIMARY_LIGHT = new Color(92, 107, 192);       // Light Indigo
     
     public static final Color SUCCESS_COLOR = new Color(76, 175, 80);        // Green
     public static final Color WARNING_COLOR = new Color(255, 152, 0);        // Orange
@@ -41,9 +41,9 @@ public final class AppTheme {
     public static final Font FONT_SMALL = new Font("Segoe UI", Font.PLAIN, 12);
     public static final Font FONT_BUTTON = new Font("Segoe UI", Font.BOLD, 14);
     
-    public static final int BORDER_RADIUS = 8;
-    public static final int PADDING_SMALL = 8;
-    public static final int PADDING_MEDIUM = 16;
+    private static final int BORDER_RADIUS = 8;
+    private static final int PADDING_SMALL = 8;
+    private static final int PADDING_MEDIUM = 16;
     public static final int PADDING_LARGE = 24;
     public static final int BUTTON_HEIGHT = 40;
     public static final int INPUT_HEIGHT = 36;
