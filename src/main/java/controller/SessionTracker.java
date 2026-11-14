@@ -8,7 +8,7 @@ import utils.Require;
 // Tracks one play session: elapsed minutes and successful jobs.
 // GameController only asks for the summary line.
 // The clock is injected so session length can be tested without waiting.
-public final class SessionTracker implements SessionStats {
+final class SessionTracker implements SessionStats {
     private final Supplier<Long> clock;
     private final long startTime;
     private int jobsCompleted;

@@ -15,11 +15,11 @@ public final class Outcome {
     }
 
     // ----- Factories -----
-    public static Outcome success(String message) {
+    static Outcome success(String message) {
         return new Outcome(true, message);
     }
 
-    public static Outcome failure(String message) {
+    static Outcome failure(String message) {
         return new Outcome(false, message);
     }
 

@@ -29,7 +29,7 @@ import utils.Require;
 // controllers, and its read queries. This is the composition root, so it is
 // the only class that names concrete implementations; everything it hands
 // out is an abstraction.
-public final class GameSession implements GameContext {
+final class GameSession implements GameContext {
     private final PlayerController playerController;
     private final PlayerView playerView;
     private final GameCommands gameController;

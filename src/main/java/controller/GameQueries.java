@@ -23,7 +23,7 @@ import utils.Require;
 
 // Read-only screen queries: catalogs, progress text, and session stats.
 // Actions live in GameController; views receive this object only for reads.
-public final class GameQueries implements GameReads {
+final class GameQueries implements GameReads {
     // The goal port: only its read half is used from here.
     private final PlayerProgress goalPlayer;
     private final ShopCatalog shopCatalog;

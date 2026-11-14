@@ -11,7 +11,7 @@ import utils.Require;
 
 // Runs high-level player actions: buy services, do jobs, learn skills.
 // Screen reads (catalogs, progress, session stats) live in GameQueries.
-public final class GameController implements GameCommands {
+final class GameController implements GameCommands {
     private final ShopPurchases purchases;
     private final JobOperations jobs;
     private final SkillOperations skills;
