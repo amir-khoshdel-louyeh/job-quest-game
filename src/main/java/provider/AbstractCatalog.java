@@ -11,7 +11,7 @@ import utils.Lists;
 // A proper template: the base owns storage, the listing algorithm, and name
 // lookup, while every subclass supplies its data and says how to read an
 // entry's name. Catalogs whose entries are mutable also override copyOf.
-public abstract class AbstractCatalog<T> implements Catalog<T> {
+abstract class AbstractCatalog<T> implements Catalog<T> {
 
     private final ArrayList<T> entries;
 
