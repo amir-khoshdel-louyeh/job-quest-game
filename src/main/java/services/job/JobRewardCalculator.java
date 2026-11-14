@@ -7,10 +7,10 @@ import model.minigame.MiniGameResult;
 // Money math lives in JobPaymentCalculator.
 public final class JobRewardCalculator {
     // Score thresholds and penalties.
-    public static final int SCORE_FOR_EXTRA_REPUTATION = 80;
-    public static final int SCORE_FOR_PERFECT_REPUTATION = 100;
-    public static final int FAILED_ATTEMPT_REPUTATION_PENALTY = 1;
-    public static final int BOTCHED_ATTEMPT_REPUTATION_PENALTY = 2;
+    private static final int SCORE_FOR_EXTRA_REPUTATION = 80;
+    private static final int SCORE_FOR_PERFECT_REPUTATION = 100;
+    private static final int FAILED_ATTEMPT_REPUTATION_PENALTY = 1;
+    private static final int BOTCHED_ATTEMPT_REPUTATION_PENALTY = 2;
 
     private static final int BASE_XP = 25;
     private static final int PAYMENT_PER_XP = 8;

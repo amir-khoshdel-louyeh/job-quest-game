@@ -15,7 +15,7 @@ import utils.Require;
 // The catalog is injected, so this rule layer never constructs its own copy.
 public final class ChallengeService implements ChallengeRules {
     // Reputation awarded for finishing a challenge.
-    public static final int CHALLENGE_REPUTATION_REWARD = 2;
+    private static final int CHALLENGE_REPUTATION_REWARD = 2;
 
     private final ChallengeCatalog catalog;
 

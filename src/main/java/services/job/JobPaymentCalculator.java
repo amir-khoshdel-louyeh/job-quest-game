@@ -9,18 +9,18 @@ import utils.GameBalance;
 // This class knows nothing about XP, reputation, or challenge rewards.
 public final class JobPaymentCalculator {
     // Bonus rates and caps.
-    public static final double LEVEL_BONUS_PER_LEVEL = 0.05;
-    public static final double REPUTATION_BONUS_PER_POINT = 0.005;
-    public static final double JOB_BONUS_PER_POINT = 0.02;
-    public static final double MAX_LEVEL_BONUS = 5.0;
-    public static final double MAX_JOB_BONUS = GameBalance.MAX_JOB_BONUS * JOB_BONUS_PER_POINT;
+    private static final double LEVEL_BONUS_PER_LEVEL = 0.05;
+    private static final double REPUTATION_BONUS_PER_POINT = 0.005;
+    private static final double JOB_BONUS_PER_POINT = 0.02;
+    private static final double MAX_LEVEL_BONUS = 5.0;
+    private static final double MAX_JOB_BONUS = GameBalance.MAX_JOB_BONUS * JOB_BONUS_PER_POINT;
 
     // A played game always pays at least 1.
     private static final int MIN_SCALED_REWARD = 1;
 
     // ----- Bonus rates -----
     // Level bonus: +5% per level above 1, max +500%.
-    public double levelBonus(PaymentStats stats) {
+    private double levelBonus(PaymentStats stats) {
         if (stats == null) {
             return 0.0;
         }
@@ -36,7 +36,7 @@ public final class JobPaymentCalculator {
     }
 
     // Reputation bonus: +0.5% per point, max +50%.
-    public double reputationBonus(PaymentStats stats) {
+    private double reputationBonus(PaymentStats stats) {
         if (stats == null) {
             return 0.0;
         }
@@ -51,7 +51,7 @@ public final class JobPaymentCalculator {
     }
 
     // Job bonus: +2% per point, max +30%.
-    public double jobBonus(PaymentStats stats) {
+    private double jobBonus(PaymentStats stats) {
         if (stats == null) {
             return 0.0;
         }
@@ -66,7 +66,7 @@ public final class JobPaymentCalculator {
         return bonus;
     }
 
-    public double totalBonusRate(PaymentStats stats) {
+    private double totalBonusRate(PaymentStats stats) {
         return levelBonus(stats) + reputationBonus(stats) + jobBonus(stats);
     }
 
