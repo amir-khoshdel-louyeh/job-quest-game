@@ -16,7 +16,7 @@ import view.theme.AppTheme;
 
 // The quiz game screen. All round state lives in QuizRound; this class
 // only draws the questions and forwards the player's clicks.
-public class QuizGameDialog extends JDialog {
+class QuizGameDialog extends JDialog {
 
     private final String gameName;
     private final List<QuizQuestion> bank;
@@ -49,7 +49,7 @@ public class QuizGameDialog extends JDialog {
     }
 
     /** Blocking play: returns the submitted result, or null on pre-finish cancel. */
-    public MiniGameResult showAndPlay() {
+    MiniGameResult showAndPlay() {
         if (bank.isEmpty()) {
             return null;
         }
