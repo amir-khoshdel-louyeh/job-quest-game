@@ -83,12 +83,14 @@ public final class ShopItem {
         return String.format(Locale.US, "%,d", amount);
     }
 
+    // Any health effect lists the item in the hospital; a mixed item such as
+    // the Gourmet Meal therefore also appears in the market, never nowhere.
     public boolean isHealthItem() {
-        return healthEffect > 0 && energyEffect == 0;
+        return healthEffect > 0;
     }
 
     public boolean isEnergyItem() {
-        return energyEffect > 0 && healthEffect == 0;
+        return energyEffect > 0;
     }
 
     // ----- Commands -----
