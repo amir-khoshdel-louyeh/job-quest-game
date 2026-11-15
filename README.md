@@ -2,7 +2,7 @@
 
 A Java 17 / Swing career-simulation game: choose a profession, work jobs, pass the quiz mini-game, learn skills and grow from a first paycheque to a high-level professional.
 
-![Job Quest career selection](assets/readme/main-menu.png)
+![Job Quest main screen — game world and player HUD](assets/readme/main-menu.png)
 
 `Java 17` · `Swing` · OOP course project · Complete
 
@@ -81,7 +81,17 @@ This separation is the project's main engineering claim: the reward formula, gat
 
 ## Start screen
 
-The start screen (shown above) shows the four careers, their starting balances and a short description. The nickname is optional and defaults to `Player`.
+![Start screen — career selection](assets/readme/start-menu.png)
+
+The start screen shows the four careers, their starting balances and a short description. The nickname is optional and defaults to `Player`. Choosing a career opens the main game screen shown at the top of this page, where the game world is surrounded by the Hospital, Workshop, Market, School and Progress tabs and the live player HUD.
+
+## Careers and progression
+
+| Careers | Core loop |
+|---|---|
+| ![](assets/readme/careers.png) | ![](assets/readme/game-loop.png) |
+
+The roster shows the four starting careers; the loop shows how quiz performance turns into pay, XP, reputation and access to harder jobs.
 
 ## Build and run
 
@@ -117,7 +127,7 @@ job-quest-game/
 │   ├── observer/      # event notification
 │   └── utils/
 ├── docs/              # report, architecture notes (Persian), OOP map
-├── assets/readme/     # screenshot used here
+├── assets/readme/     # screenshots and diagrams used here
 ├── run.sh · main.py · pom.xml
 ```
 
