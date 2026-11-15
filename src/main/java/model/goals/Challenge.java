@@ -60,7 +60,7 @@ public final class Challenge extends AbstractIdentified {
     }
 
     // Clone carrying the current progress.
-    public Challenge copySnapshot() {
+    Challenge copySnapshot() {
         Challenge c = copy();
         c.addProgress(this.currentProgress);
         return c;
@@ -89,7 +89,7 @@ public final class Challenge extends AbstractIdentified {
     public String getId() { return id; }
     public String getName() { return name; }
     public String getDescription() { return description; }
-    public ChallengeType getType() { return type; }
+    ChallengeType getType() { return type; }
     public int getTargetValue() { return targetValue; }
     public int getRewardMoney() { return rewardMoney; }
     public int getRewardExperience() { return rewardExperience; }

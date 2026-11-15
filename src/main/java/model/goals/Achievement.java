@@ -44,7 +44,7 @@ public final class Achievement extends AbstractIdentified {
     public String getName() { return name; }
     public String getDescription() { return description; }
     public int getRewardMoney() { return rewardMoney; }
-    public int getRequiredValue() { return requiredValue; }
+    private int getRequiredValue() { return requiredValue; }
 
     // ----- Queries -----
     public boolean isUnlocked(AchievementStats stats) {

@@ -39,7 +39,7 @@ public final class ChallengeBook {
         return finished;
     }
 
-    public void addChallenge(Challenge challenge) {
+    private void addChallenge(Challenge challenge) {
         Require.notNull(challenge, "challenge");
         if (!hasChallenge(challenge.getId())) {
             activeChallenges.add(challenge.copy());
