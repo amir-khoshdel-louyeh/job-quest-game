@@ -3,7 +3,7 @@ package utils;
 // Time conversions and labels used by stats, school, and dev screens.
 // Single place for the "1000 * 60" math and the "2h 30m" format.
 public final class DurationText {
-    public static final long MILLIS_PER_MINUTE = 1000L * 60;
+    private static final long MILLIS_PER_MINUTE = 1000L * 60;
 
     private DurationText() {
     }
