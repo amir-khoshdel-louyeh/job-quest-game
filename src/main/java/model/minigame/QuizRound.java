@@ -11,7 +11,7 @@ import utils.Lists;
 // The dialog only renders this object and forwards clicks.
 public final class QuizRound {
     public static final int QUESTIONS_PER_ROUND = 3;
-    public static final int UNANSWERED = -2;
+    private static final int UNANSWERED = -2;
     public static final int SKIPPED = -1;
 
     private final String gameName;
@@ -62,7 +62,7 @@ public final class QuizRound {
         return questions.get(index);
     }
 
-    public List<Integer> getAnswers() {
+    private List<Integer> getAnswers() {
         return Lists.copyOf(picked);
     }
 
@@ -92,7 +92,7 @@ public final class QuizRound {
     }
 
     // Marks every unanswered question as skipped.
-    public void timeout() {
+    private void timeout() {
         for (int i = 0; i < picked.size(); i++) {
             if (picked.get(i) == UNANSWERED) {
                 picked.set(i, SKIPPED);
