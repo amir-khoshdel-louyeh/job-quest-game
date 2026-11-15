@@ -1,257 +1,149 @@
-# Job Quest Game 🎮
+# Job Quest — Career Simulation Game
 
-A career-simulation game built with **Java 17** and **Swing**.
-Pick a profession, work jobs, pass the quiz mini-game, learn skills, and grow a
-career from your first dollar to a high-level professional.
+A Java 17 / Swing career-simulation game: choose a profession, work jobs, pass the quiz mini-game, learn skills and grow from a first paycheque to a high-level professional.
 
-The game is intentionally **in-memory**: there is no database, login, or save
-file. Progress lasts for the current run, which keeps the project focused on
-object-oriented design.
+![Job Quest career selection](assets/readme/main-menu.png)
 
-## ✨ Features
+`Java 17` · `Swing` · OOP course project · Complete
 
-- 🎨 Swing UI with a shared theme (`view/theme/AppTheme`)
-- 💼 Four careers: Programmer, Doctor, Logo Designer, Typist
-- 🔨 Jobs with a short quiz mini-game (pass score: 50/100)
-- 📈 Levels, XP, reputation, and a job bonus
-- 🎓 Six learnable skills with playtime requirements
-- 🛒 Hospital and Market services for health and energy
-- 🏆 Seven story challenges and 21 achievements
-- ⏱️ Passive energy/health drain, sickness checks, and knockout penalties
-- 🛠️ Developer panel for demos (change stats instantly)
-- 🧩 Layered OOP design with read-only views and narrow ports
+## At a glance
 
-## 📋 Requirements
+| | |
+|---|---|
+| **Type** | Single-player desktop career simulation |
+| **Careers** | Doctor, Programmer, Logo Designer, Typist |
+| **Core loop** | Job quiz → pay/XP/reputation → skills and level-ups → harder jobs |
+| **Content** | 7 story challenges, 21 achievements, 6 learnable skills |
+| **Persistence** | In-memory by design — a run lasts until the app closes |
+| **Build** | Maven; runnable JAR built successfully |
+| **Tests** | None in the repository |
+| **Role** | Solo — domain model, rules, Swing UI, build |
 
-- **JDK 17+**
-- **Maven 3.8+**
+## Overview
 
-No database or external service is needed.
+Job Quest is a course project about object-oriented design expressed through a small game. The premise is deliberately simple: pick a career, take jobs, answer a three-question quiz, and spend the earnings on skills, health and energy. The interesting part is the structure behind it — game rules live in services, state changes go through a controller, and views are read-only renderers.
 
-## 🚀 Run
+There is no database, account or save file. That constraint keeps the project focused on domain modelling and makes a run reproducible from a fresh launch.
 
-The easiest way is the launcher script, which also handles UI scaling:
-
-```bash
-./run.sh          # Linux / macOS
-python3 main.py   # same launcher, via Python
-```
-
-Or run with Maven directly:
-
-```bash
-mvn clean compile
-mvn exec:java -Dexec.mainClass="main.Main"
-```
-
-Build a runnable JAR:
-
-```bash
-mvn clean package
-java -jar target/job-quest-game-1.0-SNAPSHOT.jar
-```
-
-### Controls
-
-- **F11** — toggle fullscreen / windowed mode
-- **ESC** — ask to exit the game
-
-## 🎮 Game mechanics
+## Game mechanics
 
 ### Progression
 
-- Choose a career with its own starting balance and job list.
-- Every job plays a 3-question quiz round with a 90-second par time.
-- A successful job pays money, grants XP, and raises reputation.
-- XP needed for the next level is `level × 200`.
-- Leveling up refills health and energy.
+- Each career starts with its own balance and job list.
+- A job runs a 3-question quiz with a 90-second par time; 50/100 is the pass mark.
+- Success pays money, grants XP and raises reputation; XP to next level is `level × 200`.
+- Levelling refills health and energy.
 
 ### Payment
 
-```
-final pay = base × (1 + level bonus + reputation bonus + job bonus) × quiz multiplier
+```text
+final pay = base × (1 + level + reputation + job bonus) × quiz multiplier
 ```
 
 | Bonus | Rule | Cap |
-| --- | --- | --- |
+|---|---|---|
 | Level | +5% per level above 1 | +500% |
 | Reputation | +0.5% per point | +50% |
-| Job bonus | +2% per job-bonus point, +1 point per 10 jobs | +30% |
-| Quiz | 0.5 + score / 100 (score 50+ passes) | 1.5× |
+| Job bonus | +2% per point; +1 point per 10 jobs | +30% |
+| Quiz | `0.5 + score / 100` (score ≥ 50 passes) | 1.5× |
 
-XP is `25 + base pay / 8`, also scaled by the quiz multiplier. The quiz score is
-80% accuracy + 20% speed.
+Quiz score is 80% accuracy + 20% speed. XP is `25 + base pay / 8`, also scaled by the quiz multiplier.
 
 ### Resources
 
-- **Health** (0–100) is restored at the Hospital.
-- **Energy** (0–100,000) is restored at the Market.
-- Energy drains by 1 every 30 seconds; health drains by 1 every 60 seconds.
-- Below 30 health the energy drain doubles; below 25,000 energy the health
-  drain triples.
-- When a drain brings health or energy to 0, the player pays $200 and cannot
-  work for 5 minutes.
-- A sickness check runs hourly with a 10% chance to lose 5–10 health.
+- Health (0–100) is restored at the Hospital; energy (0–100,000) at the Market.
+- Energy drains 1 per 30 s; health drains 1 per 60 s.
+- Below 30 health energy drain doubles; below 25,000 energy health drain triples.
+- Hitting zero costs $200 and blocks work for five minutes.
+- An hourly sickness check has a 10% chance to remove 5–10 health.
 
 ### Skills and jobs
 
-- Jobs require a profession and, for advanced work, specific skills.
-- Skills unlock after a playtime requirement (0 to 110 minutes) and cost money.
-- The School screen shows available, locked, and learned skills.
-- The Workshop shows available jobs first and locked jobs with the missing skills.
+Skills unlock after a playtime requirement (0–110 minutes) and cost money. The School screen shows available, locked and learned skills; the Workshop lists available jobs first and locked jobs with their missing requirements.
 
-## 🏗️ Architecture
+## Architecture
 
-Dependencies point one way only. A layer may use the layer below it, but never
-the other way around:
-
-```
+```text
 main → view → controller → services / providers → model
                               ↘ observer
 ```
 
-- **main** — starts Swing and opens the main window (`MainFrame`)
-- **view** — Swing screens; renders data and forwards clicks. It never
-  calculates a game rule
-- **controller** — application actions (`GameController`), read queries
-  (`GameQueries`), and observer notifications. It never paints on screen
-- **services** — pure game rules (`JobRewardService`, `JobGate`, `SkillGate`,
-  `ChallengeService`, `AchievementService`, `RoutineService`, `QuizScorer`).
-  No UI, no database
-- **provider** — read-only catalogs of jobs, skills, services, achievements,
-  challenges, quizzes, and careers. These are data, not game logic
-- **model** — entities, value objects, small rules, and the ports that connect
-  the layers (`Player`, `Wallet`, `Job`, `JobRewards`, `QuizRound`, ...)
-- **observer** — `Subject` / `Observer` / `ChangeType` for stat updates
-- **utils** — formatting and small shared helpers
+Dependencies point one way only. A layer may use the layer below it, never the reverse.
 
-Four rules keep the design honest:
+- **`main`** — starts Swing and opens `MainFrame`.
+- **`view`** — screens and dialogs; renders state and forwards clicks. It calculates no game rules.
+- **`controller`** — `GameController` actions, `GameQueries` reads, and observer notifications.
+- **`services`** — pure rules: `JobRewardService`, `JobGate`, `SkillGate`, `ChallengeService`, `AchievementService`, `RoutineService`, `QuizScorer`.
+- **`model`** — player, careers, jobs, skills, goals, minigame state.
+- **`provider` / `contract`** — narrow interfaces used by views, so screens depend on read-only views rather than mutable entities.
 
-- A view never calculates a game rule.
-- A controller never paints on screen.
-- A service never opens a dialog.
-- A model object never reads the keyboard or the screen.
+This separation is the project's main engineering claim: the reward formula, gating rules and achievement conditions are independent of Swing and could be reused by another front end.
 
-`model` is the bottom layer and depends only on `utils`. That is why the
-dependency arrows never point back up.
+## Screenshot
 
-### How a click travels
+![Career selection](assets/readme/main-menu.png)
 
-```text
-JobDialog (view)
-  → GameController
-    → JobController
-      → JobGate (can this job start?)
-      → JobRewardService → JobPaymentCalculator + JobRewardCalculator
-      → PlayerController (commands + notifications)
-        → Player → Wallet / Vitals / CareerProgress / books
-  → Outcome (success/failure + message) back to the view
-  → PlayerController notifies observers → GamePanel refreshes the stats panel
+The start screen shows the four careers, their starting balances and a short description. The nickname is optional and defaults to `Player`.
+
+## Build and run
+
+Requirements: JDK 17+ and Maven 3.8+. No database or external service.
+
+```bash
+git clone https://github.com/amir-khoshdel-louyeh/job-quest-game.git
+cd job-quest-game
+
+./run.sh                 # compiles and launches with 2.0 UI scale
+python3 main.py          # same launcher, via Python
+
+# or manually:
+mvn clean package
+java -jar target/job-quest-game-1.0-SNAPSHOT.jar
 ```
 
-Views never receive the mutable `Player`. `GameSession` hands them a read-only
-`PlayerView` and a subscribe-only `Observable`, so a cast cannot reach a command
-port or the aggregate.
+**Controls:** `F11` toggles fullscreen; `ESC` asks to exit.
 
-### 🧭 Where to start reading
+The launcher clears inherited `LD_LIBRARY_PATH` and sets `sun.java2d.uiScale=2.0` to handle high-DPI Linux desktops. It was verified on OpenJDK 25 with the Maven compiler target set to 17.
 
-| Order | File | Why |
-| --- | --- | --- |
-| 1 | `model/career/Profession.java` | The profession contract |
-| 2 | `model/player/Wallet.java` | Encapsulation with guarded commands |
-| 3 | `model/player/Vitals.java` | Clamping inside private setters |
-| 4 | `model/player/CareerProgress.java` | Multi-level XP in one call |
-| 5 | `model/player/Player.java` | Aggregate root built by composition |
-| 6 | `model/career/Job.java` + `JobRewards.java` | Immutable value objects |
-| 7 | `model/minigame/QuizRound.java` | A small state machine |
-| 8 | `provider/AbstractCatalog.java` | Generics + inheritance |
-| 9 | `services/JobRewardService.java` | Composition of two rule classes |
-| 10 | `observer/SimpleSubject.java` | Defensive snapshot + safe notify |
-| 11 | `controller/PlayerController.java` | Adapter, ports, projections |
-| 12 | `controller/GameSession.java` | Composition root |
-| 13 | `controller/GameController.java` + `GameQueries.java` | Action/read split |
-
-## 🧠 OOP concepts in this project
-
-| Concept | Where to look |
-| --- | --- |
-| Encapsulation | `Player` composition; `QuizRound` state; `Wallet`/`Vitals` setter guards; defensive `ChallengeBook` copies |
-| Information hiding | Package-private `PlayerController`/`SkillBook`/rule controllers; views get read-only `PlayerView` and `Observable` projections, so no cast back to a command port or `Player`; `DevControls` demo port |
-| Abstraction | `Profession`, `SkillSet`, `PaymentStats`, `ShopItemTarget`, `ScoreStrategy`, `PlayerView`, `UpkeepTarget`, `DevControls` |
-| Inheritance | `AbstractCatalog<T>` (template method), `AbstractIdentified` (shared identity), `UnknownProfessionException` |
-| Polymorphism | Ad-hoc: `GameController.doJob` overloads; Coercion: `ProgressMath.percent(double, double)` called with `int` values; Inclusion: `ScoreStrategy`/`QuizScorer`, `ShopItem.apply(ShopItemTarget)`, `Profession`/`ProfessionDefinition`; Parametric: `Catalog<T>`/`AbstractCatalog<T>` |
-| Composition | `Player` owns `Wallet`, `Vitals`, `CareerProgress`, `PlayClock`, books |
-| Immutability / value objects | `Job`, `JobRewards`, `ShopItem`, `MiniGameResult`, `QuizQuestion` |
-| Observer pattern | `Subject`, `SimpleSubject`, `Observer`, `ChangeType` |
-| Strategy pattern | `MiniGameLauncher`/`QuizLauncher`, `ScoreStrategy`/`QuizScorer` |
-| Factory methods | `Outcome.success`, `MiniGameResult.quiz`, `QuizRound.random` |
-| Dependency inversion | `JobRewardService` depends on `PaymentStats`; upkeep rules on `UpkeepTarget`; goal services on `PlayerProgress`; controllers on `JobPlayer`/`SkillLearner`/`PurchaseTarget`; services and views on `*Catalog` contracts |
-| Single responsibility | `JobGate` (eligibility) vs `JobController` (outcomes); rule calculators each own one rule; `GameController` (actions) vs `GameQueries` (reads) |
-| Open/closed | Add a mini-game or achievement without editing the existing flow |
-| Interface segregation | Read surface (`PlayerView`), goal surface (`PlayerProgress`), per-use-case ports (`JobPlayer`, `SkillLearner`, `PurchaseTarget`), plus `SkillSet`, `PaymentStats`, `AchievementStats`, and `UpkeepTarget` |
-| Adapter / port | `PlayerController` (adapter over `Player`); `Scheduler`/`SwingScheduler`; `MessageSink`/`GamePanel` |
-| Composition root | `GameSession` builds the player, services, controllers, and queries |
-| Defensive copying | `utils.Lists`, `AbstractCatalog.getAll()`, `ChallengeProvider`, `QuizProvider` |
-
-## 📁 Project structure
+## Repository structure
 
 ```text
 job-quest-game/
 ├── src/main/java/
-│   ├── main/            # Application entry point
-│   ├── model/           # Entities, value objects, ports, small rules
-│   │   ├── career/      # Job, JobRewards, Profession, ProfessionDefinition, Skill
-│   │   ├── goals/       # Challenge, Achievement and their books
-│   │   ├── minigame/    # QuizRound, QuizQuestion, MiniGameResult, ScoreStrategy
-│   │   ├── player/      # Player, Wallet, Vitals, CareerProgress, ports
-│   │   └── store/       # ShopItem, ShopItemTarget
-│   ├── services/        # Rule composers
-│   │   ├── job/         # JobGate, payment and reward calculators
-│   │   ├── skill/       # SkillGate
-│   │   ├── minigame/    # QuizScorer
-│   │   └── upkeep/      # Drain, sickness, knockout rules
-│   ├── provider/        # Read-only catalogs and profession registry
-│   ├── controller/      # GameSession, controllers, queries, ports
-│   ├── view/            # Swing screens, dialogs, theme
-│   │   ├── minigame/    # QuizLauncher, QuizGameDialog
-│   │   └── theme/       # AppTheme
-│   ├── observer/        # Observer pattern
-│   └── utils/           # Lists, formatting, GameBalance, logging
-├── src/main/resources/images/
-├── pom.xml
-├── run.sh
-└── main.py
+│   ├── main/          # entry point
+│   ├── view/          # Swing screens, dialogs, theme
+│   ├── controller/    # actions and read queries
+│   ├── services/      # game rules (rewards, gates, quiz, achievements)
+│   ├── model/         # player, careers, jobs, skills, goals
+│   ├── provider/      # read-only view contracts
+│   ├── observer/      # event notification
+│   └── utils/
+├── docs/              # report, architecture notes (Persian), OOP map
+├── assets/readme/     # screenshot used here
+├── run.sh · main.py · pom.xml
 ```
 
-## 🧪 Testing
+## Limitations
 
-`mvn test` runs the JUnit 5 suite under `src/test/java`:
+- **No automated tests.** The rules are structured for testability, but the repository contains no JUnit tests to demonstrate it.
+- Progress is in-memory only; closing the app loses the run. There is no persistence layer.
+- The quiz content is fixed and small; replay value is limited.
+- Balance values are hand-tuned, not validated through playtesting data.
+- The UI is desktop-only, fixed-layout and not localised beyond the Persian design notes.
+- `run.sh` assumes a Unix shell; Windows users must use the Maven/JAR commands.
 
-- `PlayerTest` — player aggregate rules.
-- `JobGateTest`, `JobRewardServiceTest` — eligibility and reward math.
-- `SkillGateTest` — skill eligibility rules.
-- `ChallengeServiceTest`, `AchievementServiceTest` — goal progress and rewards.
-- `RoutineServiceTest`, `DrainRuleTest`, `SicknessRuleTest`, `KnockoutPolicyTest` — upkeep rules.
-- `AbstractCatalogTest`, `AbstractIdentifiedTest` — abstract base behaviour.
+## What I would add next
 
-The rules depend on small ports (`PaymentStats`, `UpkeepTarget`,
-`PlayerProgress`, `ShopItemTarget`) and time is injected as a `Supplier<Long>`,
-so the suite runs headless with fake players and no Swing window.
+- JUnit tests for reward calculation, gating and achievement triggers.
+- Save/load via JSON with a schema version.
+- A data-driven job/skill catalog instead of hard-coded career lists.
+- Automated balance simulation to sanity-check progression curves.
 
-## 🛠️ Developer panel
+## Tech stack
 
-The **Dev** button opens demo controls for balance, health, energy, level,
-reputation, playtime, and job bonus. `DeveloperController` mutates through the
-narrow `DevControls` port only, so the aggregate's `Wallet`, `Vitals`,
-`CareerProgress`, `JobRecord`, and `PlayClock` stay private.
+`Java 17` · `Swing` · `AWT` · `Maven` · layered OOP with observer and read-only view contracts
 
-Upkeep runs on an injected `Scheduler` (`SwingScheduler` in the app), so the
-controller layer has no Swing dependency.
+## Author
 
-## 👨‍💻 Author
-
-Amir Khoshdel Louyeh
-
-## 📄 License
-
-Released under an open license.
+**Amir Khoshdel Louyeh**
+[GitHub](https://github.com/amir-khoshdel-louyeh) · [LinkedIn](https://www.linkedin.com/in/amir-khoshdel-louyeh)
