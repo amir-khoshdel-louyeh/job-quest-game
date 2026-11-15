@@ -7,7 +7,7 @@ import model.player.UpkeepTarget;
 import utils.GameBalance;
 import utils.Require;
 
-// Rolls the hourly sickness check and applies the health loss.
+// Rolls the 15-minute sickness check and applies the health loss.
 public final class SicknessRule {
     private final Random random;
     private final Supplier<Long> clock;

@@ -14,7 +14,7 @@ public final class GameBalance {
     public static final int MAX_JOB_BONUS = 15;
 
     // Sickness check.
-    public static final long SICKNESS_COOLDOWN_MILLIS = 60 * 60 * 1000L;
+    public static final long SICKNESS_COOLDOWN_MILLIS = 15 * 60 * 1000L;
     public static final int SICKNESS_ROLL_BOUND = 100;
     public static final int SICKNESS_ROLL_HIT_BELOW = 10;
     public static final int SICKNESS_MIN_HEALTH_LOSS = 5;

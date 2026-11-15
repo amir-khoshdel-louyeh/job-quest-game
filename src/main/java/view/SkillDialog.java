@@ -171,8 +171,11 @@ class SkillDialog extends JDialog {
         JPanel actionPanel = new JPanel(new BorderLayout());
         actionPanel.setOpaque(false);
 
-        String costText = "Cost: $" + skill.getCost() + " | Needs: "
-                + DurationText.formatMinutes(skill.getRequiredPlayTimeMinutes());
+        String costText = "Cost: $" + skill.getCost();
+        if (skill.getRequiredPlayTimeMinutes() > 0) {
+            costText += " | Needs: "
+                    + DurationText.formatMinutes(skill.getRequiredPlayTimeMinutes());
+        }
         JLabel costLabel = new JLabel(costText);
         costLabel.setFont(AppTheme.FONT_BUTTON);
         costLabel.setForeground(AppTheme.MONEY_COLOR.darker());

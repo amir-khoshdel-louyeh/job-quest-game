@@ -48,9 +48,9 @@ class NavBarPanel extends JPanel implements Navigator {
         this.workGame = workGame;
         setBackground(AppTheme.BACKGROUND_COLOR);
         add(navButton("Hospital", "Buy health services (heal)", true, e -> openHospital()));
-        add(navButton("Workshop", "Do jobs to earn money and XP", true, e -> openWorkshop()));
+        add(widen(navButton("Workshop", "Do jobs to earn money and XP", true, e -> openWorkshop())));
         add(navButton("Market", "Buy energy services (eat)", true, e -> openMarket()));
-        add(navButton("School", "Learn skills to unlock better jobs", true, e -> openSchool()));
+        add(widen(navButton("School", "Learn skills to unlock better jobs", true, e -> openSchool())));
         add(navButton("Progress", "Challenges, achievements and stats", false, e -> openProgress()));
     }
 
@@ -93,6 +93,13 @@ class NavBarPanel extends JPanel implements Navigator {
         JButton b = primary ? AppTheme.createPrimaryButton(text) : AppTheme.createSecondaryButton(text);
         b.setToolTipText(tooltip);
         b.addActionListener(action);
+        return b;
+    }
+
+    private JButton widen(JButton b) {
+        b.setPreferredSize(new Dimension(
+                Math.max(b.getPreferredSize().width, 120),
+                b.getPreferredSize().height));
         return b;
     }
 }

@@ -91,8 +91,10 @@ class QuizGameDialog extends JDialog {
         JPanel bottom = new JPanel(new BorderLayout(8, 8));
         bottom.setBackground(AppTheme.BACKGROUND_COLOR);
         JButton skip = AppTheme.createSecondaryButton("Skip");
+        skip.setPreferredSize(new Dimension(200, skip.getPreferredSize().height));
         skip.addActionListener(e -> answer(QuizRound.SKIPPED));
         nextButton = AppTheme.createPrimaryButton("Next");
+        nextButton.setPreferredSize(new Dimension(200, nextButton.getPreferredSize().height));
         nextButton.setEnabled(false);
         nextButton.addActionListener(e -> next());
         bottom.add(skip, BorderLayout.WEST);
@@ -140,7 +142,10 @@ class QuizGameDialog extends JDialog {
         List<String> options = question.getOptions();
         for (int i = 0; i < options.size(); i++) {
             final int choice = i;
-            JButton button = AppTheme.createSecondaryButton(options.get(i));
+            String optionText = i == question.getCorrectIndex()
+                    ? "✓ " + options.get(i)
+                    : options.get(i);
+            JButton button = AppTheme.createSecondaryButton(optionText);
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
             button.addActionListener(e -> answer(choice));
             optionsPanel.add(button);
@@ -214,7 +219,9 @@ class QuizGameDialog extends JDialog {
         String html = "<html><center><h2>Score " + result.getScore() + "/100 " + pass + "</h2>"
                 + highlights + "<br>" + result.getElapsedSeconds() + "s</center></html>";
         int type = result.isPassed() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE;
-        JOptionPane.showMessageDialog(this, html, "Result — " + gameName, type);
+        JLabel message = new JLabel(html, SwingConstants.CENTER);
+        message.setPreferredSize(new Dimension(250, 300));
+        JOptionPane.showMessageDialog(this, message, "Result — " + gameName, type);
         accepted = true;
         dispose();
     }

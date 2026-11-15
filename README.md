@@ -52,14 +52,14 @@ Quiz score is 80% accuracy + 20% speed. XP is `25 + base pay / 8`, also scaled b
 ### Resources
 
 - Health (0–100) is restored at the Hospital; energy (0–100,000) at the Market.
-- Energy drains 1 per 30 s; health drains 1 per 60 s.
+- Energy drains 1 per second; health drains 1 per 60 s.
 - Below 30 health energy drain doubles; below 25,000 energy health drain triples.
 - Hitting zero costs $200 and blocks work for five minutes.
-- An hourly sickness check has a 10% chance to remove 5–10 health.
+- A sickness check every 15 minutes has a 10% chance to remove 5–10 health.
 
 ### Skills and jobs
 
-Skills unlock after a playtime requirement (0–110 minutes) and cost money. The School screen shows available, locked and learned skills; the Workshop lists available jobs first and locked jobs with their missing requirements.
+Skills cost money; later skills also unlock after a playtime requirement (up to 110 minutes), while each career's first skill is available immediately. The School screen shows available, locked and learned skills; the Workshop lists available jobs first and locked jobs with their missing requirements.
 
 ## Architecture
 

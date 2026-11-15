@@ -19,7 +19,7 @@ import utils.Require;
 // stays free of Swing. Its collaborators are abstractions: the UpkeepTarget
 // port, the RoutineRules contract, and the Scheduler handle.
 final class RoutineController implements RoutineControl {
-    private static final long ENERGY_TICK_MILLIS = 30 * 1000L;
+    private static final long ENERGY_TICK_MILLIS = 1000L;
     private static final long HEALTH_TICK_MILLIS = 60 * 1000L;
     private static final long PLAY_TIME_TICK_MILLIS = 60 * 1000L;
 

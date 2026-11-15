@@ -89,11 +89,12 @@ class StartPanel extends JPanel {
 
         JLabel nameLabel = new JLabel("Nickname (optional)");
         nameLabel.setFont(AppTheme.FONT_BODY);
-        nameLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         nameField = AppTheme.createTextField(20);
-        nameField.setMaximumSize(new Dimension(Integer.MAX_VALUE, AppTheme.INPUT_HEIGHT));
-        nameField.setAlignmentX(Component.LEFT_ALIGNMENT);
+        nameField.setMaximumSize(new Dimension(300, AppTheme.INPUT_HEIGHT));
+        nameField.setPreferredSize(new Dimension(300, AppTheme.INPUT_HEIGHT));
+        nameField.setAlignmentX(Component.CENTER_ALIGNMENT);
         nameField.setText("Player");
 
         formCard.add(nameLabel);
@@ -103,7 +104,7 @@ class StartPanel extends JPanel {
         errorLabel = new JLabel(" ");
         errorLabel.setFont(AppTheme.FONT_SMALL);
         errorLabel.setForeground(AppTheme.ERROR_COLOR);
-        errorLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        errorLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         formCard.add(errorLabel);
 
         startButton = AppTheme.createSuccessButton("▶ Start Game");

@@ -25,9 +25,9 @@ public final class SkillProvider extends AbstractCatalog<Skill> implements Skill
     private static ArrayList<Skill> buildDefaultCatalog(ProfessionRegistry professions) {
         ArrayList<Skill> skills = new ArrayList<Skill>();
         skills.add(new Skill("Typing Proficiency", "Improves speed on basic tasks.", 300, 0, makeList2(professions.createProfession("Typist"), professions.createProfession("Doctor"))));
-        skills.add(new Skill("Basic Graphic Design", "Unlocks simple design jobs.", 800, 10, makeList1(professions.createProfession("LogoDesigner"))));
+        skills.add(new Skill("Basic Graphic Design", "Unlocks simple design jobs.", 800, 0, makeList1(professions.createProfession("LogoDesigner"))));
         skills.add(new Skill("Content Writing", "Unlocks article writing jobs.", 1200, 25, makeList2(professions.createProfession("Typist"), professions.createProfession("Doctor"))));
-        skills.add(new Skill("Web Development Basics", "Unlocks entry-level web tasks.", 2500, 45, makeList2(professions.createProfession("Programmer"), professions.createProfession("LogoDesigner"))));
+        skills.add(new Skill("Web Development Basics", "Unlocks entry-level web tasks.", 2500, 0, makeList2(professions.createProfession("Programmer"), professions.createProfession("LogoDesigner"))));
         skills.add(new Skill("Advanced SEO", "Boosts earnings from web-related jobs.", 4000, 75, makeList1(professions.createProfession("Programmer"))));
         skills.add(new Skill("Project Management", "Unlocks high-paying management tasks.", 8000, 110, makeList2(professions.createProfession("Programmer"), professions.createProfession("Doctor"))));
         return skills;
