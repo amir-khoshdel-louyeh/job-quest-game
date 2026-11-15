@@ -79,11 +79,9 @@ Dependencies point one way only. A layer may use the layer below it, never the r
 
 This separation is the project's main engineering claim: the reward formula, gating rules and achievement conditions are independent of Swing and could be reused by another front end.
 
-## Screenshot
+## Start screen
 
-![Career selection](assets/readme/main-menu.png)
-
-The start screen shows the four careers, their starting balances and a short description. The nickname is optional and defaults to `Player`.
+The start screen (shown above) shows the four careers, their starting balances and a short description. The nickname is optional and defaults to `Player`.
 
 ## Build and run
 
